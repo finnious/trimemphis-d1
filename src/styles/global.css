@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/800.css";
+
+/* Palette pulled from the Tri Club shield + open-water buoy orange for actions */
+@theme {
+  --color-shield: #231f20;   /* logo black */
+  --color-tri: #17b3da;      /* logo cyan */
+  --color-tri-deep: #0c7f9c; /* cyan for text on white (AA) */
+  --color-pool: #e9f7fb;     /* pale lane water */
+  --color-buoy: #ff8a1f;     /* calls to action */
+  --color-buoy-deep: #e5700a;
+  --color-ink: #2e3338;
+  --color-mute: #5d646b;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { font-family: var(--font-body); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; background: #fff; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-shield); line-height: 0.95; letter-spacing: -0.01em; }
+  a { color: var(--color-tri-deep); }
+  :focus-visible { outline: 3px solid var(--color-buoy); outline-offset: 3px; border-radius: 2px; }
+}
+
+@layer components {
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: .01em;
+  padding: .7rem 1.5rem; border-radius: 4px; text-decoration: none; transition: background-color .15s ease;
+}
+.btn-buoy { background: var(--color-buoy); color: var(--color-shield); }
+.btn-buoy:hover { background: var(--color-buoy-deep); }
+.btn-line { border: 2px solid currentColor; color: inherit; }
+.btn-line:hover { background: rgba(255,255,255,.08); }
+
+/* Lane rope: the dashed float line used as the site's divider */
+.lane-rope {
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--color-tri) 0 18px, #fff 18px 22px, var(--color-buoy) 22px 40px, #fff 40px 44px);
+}
+
+.field { display: grid; gap: .35rem; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 2px solid #cfd8dc; border-radius: 4px; padding: .7rem .85rem; font: inherit; background: #fff; color: var(--color-ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--color-tri-deep); outline: none; box-shadow: 0 0 0 3px rgba(23,179,218,.25); }
+
+}
+
+.prose-legal p { margin-bottom: 1em; max-width: 72ch; }

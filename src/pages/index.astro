@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import CourseStrip from '../components/CourseStrip.astro';
+import Includes from '../components/Includes.astro';
+import StartForm from '../components/StartForm.astro';
+import { site } from '../data/site';
+const services = [
+  { t: 'Coaching for every distance', d: 'Sprint, Olympic, half Ironman 70.3 or full Ironman. Swim, bike and run coaching built around your race.', href: '/triathlon-coach/', cta: 'See coaching' },
+  { t: 'Bike shipping to Memphis', d: 'Ship your road or tri bike to us. We assemble and tune it on arrival, with pickup or delivery, and return shipping when you’re done.', href: '/bike-shipping/', cta: 'How shipping works' },
+  { t: 'Tri bike fitting', d: 'Specialty fitting that puts you in the most efficient, aerodynamic position for the task at hand.', href: '#start', cta: 'Ask about a fit' },
+];
+---
+<Base title="TriMemphis | Triathlon Coaching in Memphis, TN"
+      description="Triathlon coaching in Memphis for sprint, Olympic, 70.3 and full Ironman. Swim, bike and run coaches, bike shipping and tri bike fitting on Broad Ave. Call (901) 207-2532.">
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-7xl px-5 grid lg:grid-cols-[1.15fr_1fr] gap-10 items-center py-12 md:py-20">
+      <div>
+        <h1 class="text-[3.4rem] sm:text-7xl xl:text-[6.5rem] font-extrabold">Triathlon coaching in Memphis, from your first sprint to a full Ironman.</h1>
+        <p class="mt-6 text-xl text-mute max-w-xl">Swim, bike and run coaches who race, plus bike shipping, assembly and tri bike fitting. All from Broad Avenue in Midtown.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#start" class="btn btn-buoy">Start coaching</a>
+          <a href={`tel:${site.phoneTel}`} class="btn btn-line text-shield">Call {site.phone}</a>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="/images/2020/04/life-coach-03-1.jpg" alt="Runner's shoes mid-stride on a track at sunset" width="1920" height="930"
+             class="w-full h-[320px] sm:h-[420px] lg:h-[560px] object-cover object-[85%_50%] rounded-md" fetchpriority="high" />
+        <img src="/images/2020/03/Tri-Memphis-logo-1.jpg" alt="TriMemphis Tri Club shield" width="274" height="340"
+             class="absolute -bottom-6 -left-4 sm:-left-8 w-28 sm:w-36 rounded shadow-xl ring-8 ring-white" />
+      </div>
+    </div>
+  </section>
+
+  <CourseStrip />
+
+  <section class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+    <h2 class="text-5xl md:text-6xl font-extrabold max-w-3xl">Everything triathlon, under one roof</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-10">
+      {services.map((s) => (
+        <article class="flex flex-col">
+          <div class="lane-rope w-24 mb-5"></div>
+          <h3 class="text-3xl font-semibold">{s.t}</h3>
+          <p class="mt-3 text-mute grow">{s.d}</p>
+          <a href={s.href} class="mt-5 font-display font-semibold text-xl">{s.cta}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="bg-pool"><Includes /></div>
+
+  <StartForm />
+</Base>

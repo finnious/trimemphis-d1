@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trimemphis-d1",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  // Form submissions are stored here. Wrangler creates the namespace automatically on first deploy.
+  "kv_namespaces": [{ "binding": "SUBMISSIONS" }],
+  "vars": {
+    // Preview builds: keep search engines out. Set to "false" (and remove public/robots.txt Disallow) at launch.
+    "NOINDEX": "true"
+  },
+  "observability": { "enabled": true }
+  // To also email each submission, enable Email Routing on the domain, verify the destination address, then add:
+  // "send_email": [{ "name": "SEND_EMAIL", "destination_address": "you@example.com" }],
+  // and vars FORM_TO / FORM_FROM. Optional secrets: TURNSTILE_SECRET, ADMIN_TOKEN (wrangler secret put ...).
+}

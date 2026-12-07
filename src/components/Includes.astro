@@ -1,0 +1,23 @@
+---
+// What coaching includes (from the four "goal" tiles on the original Triathlon Coach page).
+const items = [
+  { t: 'Short-term goals', d: 'Set targets for the next block of training with your coach.' },
+  { t: 'Long-term goals', d: 'Map out the season and the races that matter most.' },
+  { t: 'The right match', d: 'Work with the coach who fits you and your discipline.' },
+  { t: 'Professional tools', d: 'Learn the tools the pros use and how to use them.' },
+];
+---
+<section class="mx-auto max-w-7xl px-5 py-16 md:py-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div>
+    <h2 class="text-5xl md:text-6xl font-extrabold">What coaching includes</h2>
+    <p class="mt-4 text-mute max-w-md">A coach gives you a plan, keeps you on track and builds your confidence through the whole training period, so you show up to race day prepared.</p>
+  </div>
+  <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+    {items.map((i) => (
+      <div class="border-t-4 border-tri pt-4">
+        <dt class="font-display font-semibold text-3xl text-shield">{i.t}</dt>
+        <dd class="mt-2 text-mute">{i.d}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

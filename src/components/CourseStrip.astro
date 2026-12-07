@@ -1,0 +1,46 @@
+---
+import { coaches } from '../data/coaches';
+// Signature element: the race in order, each leg paired with the coach for it.
+const byLeg = (leg: string) => coaches.find((c) => c.leg === leg)!;
+const legs = [
+  { n: 1, leg: 'Swim', coach: byLeg('Swim') },
+  { n: 2, leg: 'Bike', coach: byLeg('Bike') },
+  { n: 3, leg: 'Run', coach: byLeg('Run') },
+];
+const tech = byLeg('Technique');
+---
+<section class="bg-pool" aria-labelledby="course-title">
+  <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+    <h2 id="course-title" class="text-5xl md:text-6xl font-extrabold max-w-3xl">A coach for every leg of the race</h2>
+    <p class="mt-4 max-w-2xl text-mute">Each discipline has its own specialist, so your plan covers the whole course instead of just your strongest leg.</p>
+    <ol class="mt-12 grid md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-y-8 items-stretch">
+      {legs.map((l, i) => (
+        <>
+          <li class="relative">
+            <div class="flex items-baseline gap-3 border-b-4 border-shield pb-3">
+              <span class="font-display font-extrabold text-7xl md:text-8xl text-tri leading-none" aria-hidden="true">{l.n}</span>
+              <span class="font-display font-extrabold text-4xl md:text-5xl text-shield">{l.leg}</span>
+            </div>
+            <a href={`/coaches/#${l.coach.slug}`} class="mt-5 flex gap-4 items-center no-underline group">
+              <img src={l.coach.img} alt="" width="410" height="412" loading="lazy" class="w-20 h-20 rounded-full object-cover ring-4 ring-white" />
+              <span>
+                <span class="block font-display font-semibold text-2xl text-shield group-hover:text-tri-deep">{l.coach.name}</span>
+                <span class="block text-mute text-base leading-snug">{l.coach.short}</span>
+              </span>
+            </a>
+          </li>
+          {i < legs.length - 1 && (
+            <li aria-hidden="true" class="hidden md:flex flex-col items-center justify-start px-6 pt-8">
+              <span class="font-display font-semibold text-lg text-mute">T{i + 1}</span>
+              <span class="mt-1 block w-14 h-[10px] lane-rope"></span>
+            </li>
+          )}
+        </>
+      ))}
+    </ol>
+    <a href={`/coaches/#${tech.slug}`} class="mt-12 flex items-center gap-4 bg-white rounded px-5 py-4 no-underline max-w-3xl border-l-8 border-buoy">
+      <img src={tech.img} alt="" width="410" height="411" loading="lazy" class="w-14 h-14 shrink-0 rounded-full object-cover" />
+      <span class="text-ink"><strong class="font-display text-2xl text-shield font-semibold">{tech.name}</strong> ties it together with triathlon technique across all three. {tech.short}</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+// The main action of the site. Posts to the Cloudflare Worker at /api/contact.
+interface Props { heading?: string; intro?: string; preset?: string; submit?: string; goalLabel?: string; }
+const {
+  heading = 'Tell us about your next race',
+  intro = 'Share your goal and where you are in your training. We’ll get in touch to talk through a plan and match you with the right coach.',
+  preset = '',
+  submit = 'Send my goal',
+  goalLabel = 'What are you training for?',
+} = Astro.props;
+const goals = ['First triathlon', 'Sprint', 'Olympic', 'Half Ironman (70.3)', 'Full Ironman', 'Bike shipping', 'Bike fitting', 'Something else'];
+---
+<section id="start" class="bg-shield text-white scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-5 py-16 md:py-24 grid gap-12 lg:grid-cols-[1fr_1.15fr] items-start">
+    <div class="lg:sticky lg:top-28">
+      <h2 class="text-white text-5xl md:text-7xl font-extrabold">{heading}</h2>
+      <p class="mt-5 text-white/80 text-lg max-w-md">{intro}</p>
+      <p class="mt-8 text-white/80">Prefer to talk? Call <a href={`tel:${site.phoneTel}`} class="text-tri font-semibold">{site.phone}</a> or stop by {site.street} in Midtown.</p>
+    </div>
+    <form data-tm-form action="/api/contact" method="post" class="bg-white text-ink rounded-md p-6 md:p-9 grid gap-5 sm:grid-cols-2">
+      <input type="hidden" name="form" value="start-coaching" />
+      <input type="hidden" name="page" value={Astro.url.pathname} />
+      <div class="hidden" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="f-phone">Phone <span class="font-normal text-mute">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field">
+        <label for="f-goal">{goalLabel}</label>
+        <select id="f-goal" name="goal">
+          <option value="">Choose one</option>
+          {goals.map((g) => <option selected={g === preset}>{g}</option>)}
+        </select>
+      </div>
+      <div class="field sm:col-span-2"><label for="f-msg">Race date, current training, questions</label><textarea id="f-msg" name="message" rows="5"></textarea></div>
+      <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+        <button type="submit" class="btn btn-buoy">{submit}</button>
+        <p data-status role="status" class="font-semibold data-[state=ok]:text-tri-deep data-[state=error]:text-red-700"></p>
+      </div>
+    </form>
+  </div>
+</section>

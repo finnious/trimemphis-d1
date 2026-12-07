@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Coaching', href: '/triathlon-coach/' },
+  { label: 'Coaches', href: '/coaches/' },
+  { label: 'Bike shipping', href: '/bike-shipping/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+const canonical = new URL(path, site.url).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/2020/03/Tri-Memphis-logo-1.jpg', site.url).toString()} />
+    <link rel="icon" href="/images/2020/03/Tri-Memphis-logo-1-242x300.jpg" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: site.name, telephone: '+1-901-207-2532', url: site.url,
+      address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Memphis', addressRegion: 'TN', postalCode: '38112', addressCountry: 'US' },
+    })} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-[60]">Skip to content</a>
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-black/10">
+      <div class="mx-auto max-w-7xl px-5 h-16 md:h-20 flex items-center gap-6">
+        <a href="/" class="flex items-center gap-3 no-underline shrink-0" aria-label="TriMemphis home">
+          <img src="/images/2020/03/Tri-Memphis-logo-1-242x300.jpg" alt="" width="242" height="300" class="h-11 md:h-14 w-auto" />
+          <span class="font-display font-extrabold text-2xl md:text-3xl text-shield tracking-tight">TriMemphis</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:block ml-auto">
+          <ul class="flex gap-7 font-display font-semibold text-xl">
+            {nav.map((n) => (
+              <li><a href={n.href} class:list={['no-underline hover:text-tri-deep', path === n.href ? 'text-tri-deep' : 'text-shield']} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a href={`tel:${site.phoneTel}`} class="hidden md:inline font-display font-semibold text-xl text-shield no-underline ml-auto lg:ml-0">{site.phone}</a>
+        <a href="#start" class="btn btn-buoy !text-lg !py-2 hidden sm:inline-flex">Start coaching</a>
+        <details class="lg:hidden ml-auto sm:ml-0 relative">
+          <summary class="list-none cursor-pointer p-2 -mr-2" aria-label="Menu">
+            <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#231f20" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </summary>
+          <ul class="absolute right-0 mt-3 w-60 bg-white shadow-lg border border-black/10 rounded font-display font-semibold text-xl py-2">
+            {nav.map((n) => <li><a href={n.href} class="block px-5 py-2 text-shield no-underline hover:bg-pool">{n.label}</a></li>)}
+            <li><a href={`tel:${site.phoneTel}`} class="block px-5 py-2 text-tri-deep no-underline">Call {site.phone}</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="bg-shield text-white/80">
+      <div class="lane-rope"></div>
+      <div class="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div class="flex gap-5 items-start">
+          <img src="/images/2020/03/Tri-Memphis-logo-1-242x300.jpg" alt="TriMemphis Tri Club shield" width="242" height="300" loading="lazy" class="w-20 h-auto" />
+          <p class="max-w-xs">Triathlon coaching, bike shipping and bike fitting from Broad Avenue in Midtown Memphis.</p>
+        </div>
+        <div>
+          <h2 class="text-white text-2xl mb-3">Visit</h2>
+          <p><a href={site.mapsLink} class="text-white">{site.street}<br />{site.cityStateZip}</a></p>
+          <p class="mt-2"><a href={`tel:${site.phoneTel}`} class="text-white">{site.phone}</a></p>
+        </div>
+        <div>
+          <h2 class="text-white text-2xl mb-3">Explore</h2>
+          <ul class="space-y-1">
+            {nav.map((n) => <li><a href={n.href} class="text-white/80 hover:text-white">{n.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="mx-auto max-w-7xl px-5 py-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
+          <span>© {new Date().getFullYear()} TriMemphis Triathlon Coaching &amp; Services</span>
+          <a href="/privacy-policy/" class="text-white/60 hover:text-white">Privacy Policy</a>
+          <a href="/terms-and-conditions/" class="text-white/60 hover:text-white">Terms &amp; Conditions</a>
+          <span>Site by <a href="https://creatingvaluellc.com/" class="text-white/60 hover:text-white">Creating Value LLC</a></span>
+        </div>
+      </div>
+    </footer>
+    <script>import '../scripts/forms';</script>
+  </body>
+</html>

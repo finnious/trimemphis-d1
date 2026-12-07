@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import StartForm from '../components/StartForm.astro';
+import { coaches } from '../data/coaches';
+---
+<Base title="Triathlon Coaches in Memphis | TriMemphis"
+      description="Meet the TriMemphis coaching staff: Trevor Hopper (swim), Clark Butcher (bike), Kevin Leathers (run) and Kirsten Sass (triathlon technique).">
+  <section class="mx-auto max-w-7xl px-5 pt-14 md:pt-20 pb-6">
+    <h1 class="text-6xl md:text-8xl font-extrabold">The coaches</h1>
+    <p class="mt-5 text-xl text-mute max-w-2xl">A specialist for each leg of the race, and a multiple-time national champion for the technique that ties them together.</p>
+  </section>
+  <div class="mx-auto max-w-7xl px-5 pb-20">
+    {coaches.map((c) => (
+      <article id={c.slug} class="scroll-mt-24 grid md:grid-cols-[280px_1fr] gap-8 py-12 border-b border-black/10 last:border-0">
+        <img src={c.img} alt={`Coach ${c.name}`} width="410" height="412" loading="lazy" class="w-48 md:w-full h-auto rounded-md" />
+        <div>
+          <p class="font-display font-semibold text-2xl text-tri-deep">{c.leg === 'Technique' ? 'Triathlon technique' : `${c.leg} coach`}</p>
+          <h2 class="text-5xl md:text-6xl font-extrabold mt-1">{c.name}</h2>
+          {c.bio.map((p) => <p class="mt-4 max-w-[68ch]">{p}</p>)}
+        </div>
+      </article>
+    ))}
+  </div>
+  <StartForm heading="Find your coach" intro="Tell us your race and your weakest leg. We’ll match you with the right coach." />
+</Base>

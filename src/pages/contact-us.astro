@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import StartForm from '../components/StartForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact TriMemphis | 2545 Broad Ave, Memphis, TN"
+      description="Visit TriMemphis on Broad Ave in Midtown Memphis: 2545 Broad Ave, Memphis, TN 38112. Call (901) 207-2532.">
+  <section class="mx-auto max-w-7xl px-5 pt-14 md:pt-20 pb-14 grid lg:grid-cols-2 gap-10">
+    <div>
+      <h1 class="text-6xl md:text-8xl font-extrabold">Find us on Broad Ave</h1>
+      <address class="not-italic mt-6 text-2xl font-display font-semibold text-shield leading-snug">
+        <a href={site.mapsLink} class="text-shield">{site.street}<br />{site.cityStateZip}</a>
+      </address>
+      <p class="mt-4 text-2xl font-display font-semibold"><a href={`tel:${site.phoneTel}`}>{site.phone}</a></p>
+      <p class="mt-6 text-mute max-w-md">In Midtown Memphis. Send a message below or call to talk coaching, bike shipping or a bike fit.</p>
+    </div>
+    <iframe src={site.mapEmbed} title="Map of TriMemphis at 2545 Broad Ave, Memphis" class="w-full h-[320px] lg:h-full min-h-[320px] rounded-md border-0" loading="lazy" allowfullscreen></iframe>
+  </section>
+  <StartForm heading="Send us a message" goalLabel="What can we help with?" submit="Send message" />
+</Base>

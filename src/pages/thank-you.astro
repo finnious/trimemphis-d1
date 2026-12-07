@@ -1,0 +1,8 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Message sent | TriMemphis" description="Your message was sent to TriMemphis." heading="Message sent">
+  <p>Thanks for reaching out. We’ll be in touch soon. Need us sooner? Call <a href={`tel:${site.phoneTel}`}>{site.phone}</a>.</p>
+  <p><a href="/" class="btn btn-buoy no-underline mt-4">Back to home</a></p>
+</Legal>

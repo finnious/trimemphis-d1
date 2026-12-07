@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import StartForm from '../components/StartForm.astro';
+import { site } from '../data/site';
+const steps = [
+  { t: 'Pack your bike', d: 'Use the videos below for road and tri bikes.' },
+  { t: 'Ship it to us', d: `Send it to TriMemphis, ${site.street}, ${site.cityStateZip}.` },
+  { t: 'We assemble and tune it', d: 'Your bike is put back together and tuned on arrival.' },
+  { t: 'Pick up or delivery', d: 'Collect it from Broad Ave or have it delivered.' },
+  { t: 'Return shipping', d: 'After the race, we can ship it home for you.' },
+];
+const videos = [
+  { id: 'N6B5OLaJVGQ', title: 'How to pack a road bike for shipping', by: 'Victory Bicycle Studio' },
+  { id: 'wkaLmAAc32s', title: 'How to pack a tri bike for shipping', by: 'Victory Bicycle Studio' },
+];
+---
+<Base title="Bike Shipping to Memphis, TN | TriMemphis"
+      description="Ship your road or tri bike to Memphis. Assembled and tuned on arrival, pickup or delivery, and return shipping. Call (901) 207-2532.">
+  <section class="mx-auto max-w-7xl px-5 pt-14 md:pt-20 pb-12 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-end">
+    <div>
+      <h1 class="text-6xl md:text-8xl font-extrabold">Racing in Memphis? Ship your bike to us.</h1>
+      <p class="mt-6 text-xl text-mute max-w-xl">We assemble and tune it when it arrives, get it to you, and ship it back after the race.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 lg:justify-end">
+      <a href="#start" class="btn btn-buoy">Arrange shipping</a>
+      <a href={`tel:${site.phoneTel}`} class="btn btn-line text-shield">Call {site.phone}</a>
+    </div>
+  </section>
+  <section class="bg-pool">
+    <div class="mx-auto max-w-7xl px-5 py-16">
+      <h2 class="text-5xl font-extrabold">How it works</h2>
+      <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {steps.map((s, i) => (
+          <li>
+            <span class="font-display font-extrabold text-6xl text-tri leading-none" aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-2 text-3xl font-semibold">{s.t}</h3>
+            <p class="mt-2 text-mute">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-5 py-16 grid md:grid-cols-2 gap-10">
+    {videos.map((v) => (
+      <figure>
+        <div class="aspect-video bg-shield rounded overflow-hidden">
+          <iframe class="w-full h-full" src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={`${v.title} – ${v.by}`} loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption class="mt-3 font-display font-semibold text-2xl text-shield">{v.title} <span class="text-mute font-normal text-lg">by {v.by}</span></figcaption>
+      </figure>
+    ))}
+  </section>
+  <StartForm heading="Arrange your bike shipment" intro="Tell us your race, your bike and when it will arrive. We’ll confirm the details with you." preset="Bike shipping" goalLabel="What can we help with?" submit="Send shipping request" />
+</Base>

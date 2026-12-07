@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import CourseStrip from '../components/CourseStrip.astro';
+import Includes from '../components/Includes.astro';
+import StartForm from '../components/StartForm.astro';
+import { site } from '../data/site';
+const distances = ['Sprint', 'Olympic', 'Half Ironman 70.3', 'Full Ironman'];
+---
+<Base title="Triathlon Coach in Memphis, TN | TriMemphis"
+      description="Work with a triathlon coach who knows Memphis. Swim, bike and run coaching for sprint to full Ironman. Call (901) 207-2532.">
+  <section class="relative bg-shield text-white overflow-hidden">
+    <img src="/images/2020/04/life-coach-18.jpg" alt="" width="1920" height="818" class="absolute inset-0 w-full h-full object-cover object-[75%_30%] opacity-45" />
+    <div class="relative mx-auto max-w-7xl px-5 py-20 md:py-32">
+      <h1 class="text-white text-6xl md:text-8xl font-extrabold max-w-4xl">Swim, bike and run faster.</h1>
+      <p class="mt-6 text-xl text-white/85 max-w-xl">Show up to your next triathlon prepared beyond previous years, with a training plan that works for you and a coach to keep you on it.</p>
+      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Race distances we coach">
+        {distances.map((d) => <li class="font-display font-semibold text-lg bg-white/10 border border-white/25 rounded px-3 py-1">{d}</li>)}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#start" class="btn btn-buoy">Start coaching</a>
+        <a href={`tel:${site.phoneTel}`} class="btn btn-line text-white">Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+  <CourseStrip />
+  <Includes />
+  <StartForm />
+</Base>
